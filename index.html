@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Purrfect Letter 🐾</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Pacifico&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Background Elements Container -->
+    <div class="bg-decorations" id="bgDecorations"></div>
+
+
+
+    <!-- Custom Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- 1. LOADING SCREEN -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader-content">
+            <div class="cat-loader">
+                <div class="cat-body-loader"></div>
+                <div class="cat-ear-l"></div>
+                <div class="cat-ear-r"></div>
+                <div class="cat-tail-loader"></div>
+            </div>
+            <div class="loading-text">Assembling paws and hearts...</div>
+            <div class="loading-bar"><div class="loading-progress" id="loadingProgress"></div></div>
+        </div>
+    </div>
+
+    <!-- 2. ENVELOPE STAGE (Intro) -->
+    <div class="envelope-stage active" id="envelopeStage">
+        <div class="envelope-wrapper">
+            <div class="instruction-bubble">
+                <i class="fas fa-comment-dots text-pink"></i> Tap my nose to open the letter! Meow~
+            </div>
+            <div class="envelope" id="envelope">
+                <div class="flap top-flap"></div>
+                <div class="flap left-flap"></div>
+                <div class="flap right-flap"></div>
+                <div class="letter-preview">
+                    <div class="preview-line"></div>
+                    <div class="preview-line short"></div>
+                </div>
+                <!-- Cute Wax Seal Image Button -->
+                <div class="wax-seal" id="waxSeal">
+                    <img src="assets/yukipogi.png" alt="Open Seal" class="seal-img">
+                </div>
+            </div>
+            <div class="envelope-shadow"></div>
+        </div>
+    </div>
+
+    <!-- 3. MAIN DASHBOARD STAGE -->
+    <div class="dashboard-stage" id="dashboardStage">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <i class="fas fa-cat paw-icon-spin"></i>
+                <h1>Purrfect Days <span>with you</span></h1>
+            </div>
+            
+
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="letter"><i class="fas fa-envelope-open-text"></i> Letter</button>
+            <button class="tab-btn" data-tab="gallery"><i class="fas fa-images"></i> Moments</button>
+            <button class="tab-btn" data-tab="games"><i class="fas fa-gamepad"></i> Playroom</button>
+
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-container">
+            <!-- TAB 1: THE LETTER -->
+            <section class="tab-panel active" id="tab-letter">
+                <div class="letter-paper">
+                    <div class="letter-header">
+                        <div class="cat-stamp">
+                            <i class="fas fa-paw"></i>
+                            <span>I Love YOUUU!</span>
+                        </div>
+                        <div class="letter-date" id="letterDate">July 27, 2026</div>
+                    </div>
+                    
+                    <div class="letter-body">
+                        <div class="typewriter-container">
+                            <p id="letterContent" class="typing-text"></p>
+                        </div>
+                    </div>
+
+                    <div class="letter-footer">
+                        <div class="love-signature">
+                            <span>With infinite love,</span>
+                            <span class="signature-name">Your Reychipie 🐾</span>
+                        </div>
+                        <div class="heart-pulse-box">
+                            <i class="fas fa-heart beating-heart"></i>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Stamp / Next Page Button -->
+                    <div class="letter-controls">
+                        <button class="cute-btn" id="rewindLetterBtn">
+                            <i class="fas fa-redo"></i> Read Again
+                        </button>
+                        <button class="cute-btn primary" id="nextLetterPageBtn">
+                            Next Page <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: MOMENTS (GALLERY) -->
+            <section class="tab-panel" id="tab-gallery">
+                <div class="gallery-wrapper">
+                    <div class="panel-header">
+                        <h2>Our Cute Memories</h2>
+                        <p>A collection of special moments. You can add your own memories below!</p>
+                    </div>
+
+                    <!-- Carousel/Viewer Area -->
+                    <div class="carousel-container">
+                        <button class="carousel-arrow prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+                        
+                        <div class="carousel-slides" id="carouselSlides">
+                            <!-- Preset slide 1 -->
+                            <div class="slide active">
+                                <img src="assets/cat_gallery_1.png" alt="Moments 1">
+                                <div class="slide-caption">Playing around together, just like kittens with yarn! 🧶</div>
+                            </div>
+                            <!-- Preset slide 2 -->
+                            <div class="slide">
+                                <img src="assets/cat_gallery_2.png" alt="Moments 2">
+                                <div class="slide-caption">Cozy naps and dreaming under the stars. 🌙✨</div>
+                            </div>
+                            <!-- Preset slide 3 -->
+                            <div class="slide">
+                                <img src="assets/cat_gallery_3.png" alt="Moments 3">
+                                <div class="slide-caption">Double the purrs, double the hugs! Warm cuddles forever. 💖</div>
+                            </div>
+                        </div>
+
+                        <button class="carousel-arrow next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+                        
+                        <!-- Dots indicator -->
+                        <div class="carousel-dots" id="carouselDots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </section>
+
+            <!-- TAB 3: PLAYROOM (GAMES) -->
+            <section class="tab-panel" id="tab-games">
+                <div class="playroom-container">
+                    <div class="panel-header">
+                        <h2>Cat Playroom</h2>
+                        <p>Choose a game to play and earn purrs!</p>
+                        
+                        <div class="game-select-buttons">
+                            <button class="game-btn active" id="btnPlayCatch"><i class="fas fa-shopping-basket"></i> Catch the Treats</button>
+                            <button class="game-btn" id="btnPlayMatch"><i class="fas fa-th-large"></i> Purrfect Match</button>
+                        </div>
+                    </div>
+
+                    <!-- GAME 1: CATCH THE TREATS -->
+                    <div class="game-wrapper" id="gameCatchContainer">
+                        <div class="game-header">
+                            <div class="game-score">Score: <span id="catchScore">0</span></div>
+                            <div class="game-high-score">Best: <span id="catchHighScore">0</span></div>
+                            <div class="game-lives">Lives: <span id="catchLives">❤️❤️❤️</span></div>
+                        </div>
+
+                        <div class="game-canvas-area">
+                            <canvas id="catchCanvas" width="480" height="360"></canvas>
+                            
+                            <!-- Game overlays -->
+                            <div class="game-overlay" id="catchStartOverlay">
+                                <h3>Catch the Treats!</h3>
+                                <p>Move the cat bowl left/right to catch falling fish and hearts. Avoid falling water droplets!</p>
+                                <div class="controls-guide">
+                                    <span><i class="fas fa-keyboard"></i> Left/Right Arrow Keys</span>
+                                    <span>or</span>
+                                    <span><i class="fas fa-hand-pointer"></i> Drag to move</span>
+                                </div>
+                                <button class="cute-btn primary start-game-btn" id="startCatchBtn">
+                                    <i class="fas fa-play"></i> Start Playing
+                                </button>
+                            </div>
+
+                            <div class="game-overlay hidden" id="catchGameOverOverlay">
+                                <h3>Game Over! 😿</h3>
+                                <p>You did a great job! Final Score: <span id="catchFinalScore">0</span></p>
+                                <button class="cute-btn primary start-game-btn" id="restartCatchBtn">
+                                    Play Again <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GAME 2: PURRFECT MATCH (MEMORY CARD GAME) -->
+                    <div class="game-wrapper hidden" id="gameMatchContainer">
+                        <div class="game-header">
+                            <div class="game-score">Flips: <span id="matchFlips">0</span></div>
+                            <div class="game-matches">Matches: <span id="matchPairs">0</span>/6</div>
+                            <button class="cute-btn" id="resetMatchBtn"><i class="fas fa-undo"></i> Reset</button>
+                        </div>
+
+                        <div class="memory-grid-container">
+                            <div class="memory-grid" id="memoryGrid">
+                                <!-- Cards will be dynamically inserted here -->
+                            </div>
+                            
+                            <!-- Win overlay -->
+                            <div class="game-overlay hidden" id="matchWinOverlay">
+                                <h3>Purrfect Match! 🎉</h3>
+                                <p>All cards matched in <span id="matchFinalFlips">0</span> flips! You are amazing! 🐾</p>
+                                <button class="cute-btn primary start-game-btn" id="restartMatchBtn">
+                                    Play Again <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Made with 💖 and 🐾 for you | Happy 33rd Monthsary!</p>
+        </footer>
+    </div>
+
+    <!-- Canvas Confetti Particles Overlay for Wins -->
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
